@@ -1,0 +1,20 @@
+2025-12-14T17:57:25.457524+01:00 host sudo:  user : TTY=pts/0 ; PWD=/home/user ; USER=root ; COMMAND=/usr/bin/apt update
+2025-12-14T17:57:25.457756+01:00 host sudo: pam_unix(sudo:session): session opened for user root(uid=0) by user(uid=1000)
+2025-12-14T17:57:43.785455+01:00 host sudo: pam_unix(sudo:session): session closed for user root
+2025-12-14T18:22:14.459791+01:00 host sudo:  user : TTY=pts/0 ; PWD=/home/user/soc-mini-lab ; USER=root ; COMMAND=/usr/bin/apt install -y openssh-server
+2025-12-14T18:22:14.463803+01:00 host sudo: pam_unix(sudo:session): session opened for user root(uid=0) by user(uid=1000)
+2025-12-14T18:22:19.276014+01:00 host useradd[27775]: new user: name=sshd, UID=124, GID=65534, home=/run/sshd, shell=/usr/sbin/nologin, from=none
+2025-12-14T18:22:25.529673+01:00 host sudo: pam_unix(sudo:session): session closed for user root
+2025-12-14T18:22:43.658900+01:00 host sudo:  user : TTY=pts/0 ; PWD=/home/user/soc-mini-lab ; USER=root ; COMMAND=/usr/bin/systemctl enable --now ssh
+2025-12-14T18:22:43.660587+01:00 host sudo: pam_unix(sudo:session): session opened for user root(uid=0) by user(uid=1000)
+2025-12-14T18:22:45.514846+01:00 host sudo: pam_unix(sudo:session): session closed for user root
+2025-12-14T18:23:29.674980+01:00 host sshd[28610]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=127.0.0.1 
+2025-12-14T18:23:31.618847+01:00 host sshd[28610]: Failed password for invalid user fakeuser from 127.0.0.1 port 60240 ssh2
+2025-12-14T18:23:39.128924+01:00 host sshd[28610]: Failed password for invalid user fakeuser from 127.0.0.1 port 60240 ssh2
+2025-12-14T18:23:46.105990+01:00 host sshd[28610]: Failed password for invalid user fakeuser from 127.0.0.1 port 60240 ssh2
+2025-12-14T18:23:47.056622+01:00 host sshd[28610]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=127.0.0.1 
+2025-12-14T18:24:14.825726+01:00 host sudo:  user : TTY=pts/0 ; PWD=/home/user/soc-mini-lab ; USER=root ; COMMAND=/usr/bin/tail -n 60 /var/log/auth.log
+2025-12-14T18:24:14.828542+01:00 host sudo: pam_unix(sudo:session): session opened for user root(uid=0) by user(uid=1000)
+2025-12-14T18:24:14.838583+01:00 host sudo: pam_unix(sudo:session): session closed for user root
+2025-12-14T18:29:10.571932+01:00 host sudo:  user : TTY=pts/0 ; PWD=/home/user/soc-mini-lab ; USER=root ; COMMAND=/usr/bin/grep -E 'Failed password|authentication failure|sudo|useradd|userdel' /var/log/auth.log
+2025-12-14T18:29:10.574474+01:00 host sudo: pam_unix(sudo:session): session opened for user root(uid=0) by user(uid=1000)
